@@ -4336,6 +4336,13 @@ static void battle_calc_multi_attack(struct Damage* wd, block_list *src,block_li
 			wd->div_ = skill_get_num(GS_CHAINACTION,skill_lv);
 			wd->type = DMG_MULTI_HIT;
 
+#ifndef RENEWAL
+			// [Rebellion] Quick Draw Shot at max level fires on its own after a Chain Action (lower damage, no ammo).
+			// Lower levels keep the manual follow-up through SC_QD_SHOT_READY.
+			if( pc_checkskill(sd, RL_QD_SHOT) >= QD_SHOT_AUTO_LEVEL )
+				skill_addtimerskill(src, gettick() + status_get_amotion(src), target->id, 0, 0, RL_QD_SHOT, QD_SHOT_AUTO_LEVEL, BF_WEAPON, 0);
+			else
+#endif
 			sc_start(src,src,SC_QD_SHOT_READY,100,target->id,skill_get_time(RL_QD_SHOT,1));
 		}
 	}

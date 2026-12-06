@@ -15084,6 +15084,7 @@ Body:
     Defense: 3
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -15172,6 +15173,7 @@ Body:
     Defense: 5
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -18308,6 +18310,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Armor: true
     ArmorLevel: 1
@@ -18408,6 +18411,7 @@ Body:
     Weight: 1700
     Defense: 5
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -18446,6 +18450,7 @@ Body:
     Defense: 3
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -18502,6 +18507,7 @@ Body:
     Defense: 5
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -18809,6 +18815,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Hunter: true
       Knight: true
       Merchant: true
@@ -18837,6 +18844,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Hunter: true
       Knight: true
       Merchant: true
@@ -19350,6 +19358,7 @@ Body:
     Defense: 4
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -19476,6 +19485,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Shoes: true
     ArmorLevel: 1
@@ -19546,6 +19556,7 @@ Body:
     Defense: 2
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -20452,6 +20463,7 @@ Body:
     Defense: 5
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -20558,6 +20570,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Garment: true
     ArmorLevel: 1
@@ -20647,6 +20660,7 @@ Body:
     Defense: 3
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -21747,6 +21761,7 @@ Body:
     Weight: 100
     Defense: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -21779,6 +21794,7 @@ Body:
     Weight: 100
     Defense: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -21811,6 +21827,7 @@ Body:
     Weight: 100
     Defense: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -21843,6 +21860,7 @@ Body:
     Weight: 100
     Defense: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -22120,6 +22138,7 @@ Body:
     Buy: 20
     Weight: 100
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -22157,6 +22176,7 @@ Body:
     Weight: 100
     Defense: 2
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -23174,6 +23194,7 @@ Body:
     Weight: 50
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -23281,6 +23302,7 @@ Body:
     Defense: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Accessory: true
     ArmorLevel: 1
@@ -23459,6 +23481,7 @@ Body:
     Buy: 20
     Weight: 100
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -23493,6 +23516,7 @@ Body:
     Buy: 20
     Weight: 100
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -23524,6 +23548,7 @@ Body:
     Weight: 200
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -23614,6 +23639,7 @@ Body:
     Defense: 1
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -31899,6 +31925,7 @@ Body:
     Defense: 1
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -36062,6 +36089,7 @@ Body:
     Defense: 5
     Slots: 1
     Jobs:
+      Rebellion: true # [Rebellion] generic transcendent gear
       Alchemist: true
       Assassin: true
       BardDancer: true
@@ -38477,6 +38505,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38496,6 +38525,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38515,6 +38545,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38534,6 +38565,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38553,6 +38585,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38572,6 +38605,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38590,6 +38624,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38611,6 +38646,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38628,6 +38664,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38659,6 +38696,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38676,6 +38714,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -38714,6 +38753,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38737,6 +38777,7 @@ Body:
     Range: 7
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38763,6 +38804,7 @@ Body:
     Slots: 3
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38780,6 +38822,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38800,6 +38843,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38820,6 +38864,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38840,6 +38885,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 1
@@ -38859,6 +38905,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38877,6 +38924,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38897,6 +38945,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38913,6 +38962,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38933,6 +38983,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -38952,6 +39003,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38971,6 +39023,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -38990,6 +39043,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 2
@@ -39006,6 +39060,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39028,6 +39083,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39049,6 +39105,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39071,6 +39128,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39092,6 +39150,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -39114,6 +39173,7 @@ Body:
     Slots: 1
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39135,6 +39195,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39156,6 +39217,7 @@ Body:
     Slots: 2
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39174,6 +39236,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39205,6 +39268,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39234,6 +39298,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39264,6 +39329,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39294,6 +39360,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 3
@@ -39319,6 +39386,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -39358,6 +39426,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -39396,6 +39465,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4
@@ -39436,6 +39506,7 @@ Body:
     Range: 9
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Both_Hand: true
     WeaponLevel: 4

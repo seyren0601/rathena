@@ -54,7 +54,7 @@ valkyrie,48,86,4	script	Valkyrie#	811,{
 		mes "Honor to the warriors!";
 		close;
 	}
-	else if (BaseLevel > 98 && JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) {
+	else if (BaseLevel > 98 && ((JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) || (JobLevel > 69 && Class == Job_Gunslinger))) {
 		mes "[Valkyrie]";
 		mes "Welcome";
 		mes "to Valhalla,";
@@ -148,6 +148,7 @@ valkyrie,48,86,4	script	Valkyrie#	811,{
 			set ADVJOB, Class+Job_Novice_High; //memo the target 3rd Job ID
 			if(ADVJOB == Job_Lord_Knight2) set ADVJOB,Job_Lord_Knight;
 			if(ADVJOB == Job_Paladin2) set ADVJOB,Job_Paladin;
+			if(Class == Job_Gunslinger) set ADVJOB,Job_Rebellion; // [Rebellion] Gunslinger rebirth path
 			jobchange Job_Novice_High;
 			resetlvl(1);
 			set MISC_QUEST,MISC_QUEST & ~1024;//<-reset Skill Reset Event
@@ -192,6 +193,8 @@ valkyrie,48,86,4	script	Valkyrie#	811,{
 			case 4013:
 			case 4018:
 				warp "morocc",154,50; break;
+			case Job_Rebellion: // [Rebellion] to the Gunslinger guild (Master Miller)
+				warp "que_ng",138,167; break;
 			default:
 				warp "yuno_in02",93,205; break;
 			}
@@ -213,7 +216,7 @@ valkyrie,48,86,4	script	Valkyrie#	811,{
 }
 
 yuno_in02,88,164,5	script	Metheus Sylphe#Library	742,{
-	if (BaseLevel > 98 && JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) {
+	if (BaseLevel > 98 && ((JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) || (JobLevel > 69 && Class == Job_Gunslinger))) {
 		if (valkyrie_Q == 0) {
 			mes "[Metheus Sylphe]";
 			mes "Welcome to the Library of the Schweicherbil Magic Academy.";
@@ -278,7 +281,7 @@ yuno_in02,93,207,1	script	Book of Ymir	111,{
 		warp "valkyrie",48,8;
 		end;
 	}
-	else if (BaseLevel > 98 && JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) {
+	else if (BaseLevel > 98 && ((JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) || (JobLevel > 69 && Class == Job_Gunslinger))) {
 		if (valkyrie_Q != 0) {
 			mes "[The Book of Ymir]";
 			mes "...Therefore, ancient heroes were";
@@ -346,7 +349,7 @@ yuno_in02,93,207,1	script	Book of Ymir	111,{
 }
 
 yuno_in05,49,43,1	script	Heart of Ymir	111,{
-	if (BaseLevel > 98 && JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) {
+	if (BaseLevel > 98 && ((JobLevel > 49 && Class >= Job_Knight && Class <= Job_Crusader2) || (JobLevel > 69 && Class == Job_Gunslinger))) {
 		if (valkyrie_Q == 2) warp "valkyrie",48,8;
 	}
 	end;

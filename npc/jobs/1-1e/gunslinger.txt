@@ -38,6 +38,37 @@ que_ng,152,167,3	script	Master Miller	901,{
 		mes "please go home soon, okay?";
 		close;
 	}
+	// [Rebellion] Gunslinger rebirth path: a reborn Gunslinger (High Novice) becomes a Rebellion here.
+	if (Class == Job_Novice_High && ADVJOB == Job_Rebellion) {
+		mes "[Master Miller]";
+		mes "Well, well...";
+		mes "I'd know that look anywhere.";
+		mes "You've walked the";
+		mes "Gunslinger's road before,";
+		mes "haven't you?";
+		next;
+		if (!callfunc("F_CanChangeJob")) {
+			mes "[Master Miller]";
+			mes "Your hands remember the";
+			mes "trigger, but your body doesn't.";
+			mes "Finish learning the Basic";
+			mes "Skills, then come back to me.";
+			close;
+		}
+		mes "[Master Miller]";
+		mes "No need to start over as";
+		mes "a rookie. From today on,";
+		mes "you're a Rebellion.";
+		mes "Pick the right gun for";
+		mes "every fight, and don't miss.";
+		next;
+		skill "NV_TRICKDEAD",0,SKILL_PERM;
+		jobchange Job_Rebellion;
+		set ADVJOB,0;
+		mes "[Master Miller]";
+		mes "Welcome back to the guild.";
+		close;
+	}
 	if (Class == Job_Novice) {
 		if (!callfunc("F_CanChangeJob")) {
 			mes "[Master Miller]";

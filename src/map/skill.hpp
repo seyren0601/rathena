@@ -584,6 +584,9 @@ int32 skill_castend_map( map_session_data *sd,uint16 skill_id, const char *map);
 int32 skill_cleartimerskill(block_list *src);
 int32 skill_addtimerskill(block_list *src,t_tick tick,int32 target,int32 x,int32 y,uint16 skill_id,uint16 skill_lv,int32 type,int32 flag);
 
+/// [Rebellion] Quick Draw Shot level that fires automatically after Chain Action (pre-renewal)
+#define QD_SHOT_AUTO_LEVEL 5
+
 // Results? Added
 int32 skill_additional_effect( block_list* src, block_list *bl,uint16 skill_id,uint16 skill_lv,int32 attack_type,enum damage_lv dmg_lv,t_tick tick);
 int32 skill_counter_additional_effect( block_list* src, block_list *bl,uint16 skill_id,uint16 skill_lv,int32 attack_type,t_tick tick);

@@ -1762,6 +1762,15 @@ bool pc_is_same_equip_index(enum equip_index eqi, const int16* equip_index, int1
 /// Checks if the player is a trait era job or higher. (Primary 4th / 2nd Upper Expanded)
 #define pc_is_trait_job(class_) (pc_is_primary_fourth(class_) || pc_is_upper_expanded_second(class_))
 
+/// [Rebellion] Expanded jobs that pre-renewal reaches through rebirth (e.g. Gunslinger -> rebirth -> Rebellion).
+/// They keep the transcendent perks (rebirth status points, +25% HP/SP, transcendent gear and stat cap)
+/// without carrying JOBL_UPPER, since no upper variant of these jobs exists.
+#ifndef RENEWAL
+#define pc_is_custom_trans(class_) (((class_)&MAPID_SECONDMASK) == MAPID_REBELLION && !((class_)&JOBL_BABY))
+#else
+#define pc_is_custom_trans(class_) (false)
+#endif
+
 TIMER_FUNC(pc_autotrade_timer);
 
 void pc_validate_skill(map_session_data *sd);

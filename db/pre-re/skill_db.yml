@@ -28024,7 +28024,7 @@ Body:
   - Id: 2559
     Name: RL_QD_SHOT
     Description: Quick Draw Shot
-    MaxLevel: 1
+    MaxLevel: 5 # [Rebellion] Lv1-4 manual follow-up, Lv5 fires automatically after Chain Action
     Type: Weapon
     TargetType: Self
     Range: -9
@@ -28219,7 +28219,7 @@ Body:
         Area: 5
       - Level: 5
         Area: 6
-    Knockback: 3
+    Knockback: 4 # [Rebellion] was 3; the hit area is a 5x10 box in front of the shooter (see roundtrip.cpp)
     AfterCastActDelay: 1000
     Cooldown:
       - Level: 1
@@ -28399,18 +28399,8 @@ Body:
     Hit: Single
     HitCount: 1
     Element: Weapon
-    Knockback: 6
-    CastTime:
-      - Level: 1
-        Time: 5000
-      - Level: 2
-        Time: 6000
-      - Level: 3
-        Time: 7000
-      - Level: 4
-        Time: 8000
-      - Level: 5
-        Time: 9000
+    # [Rebellion] No target knockback: the target is stunned in place and the shooter slides back 5 cells
+    CastTime: 1500 # [Rebellion] was 5-9 seconds
     AfterCastActDelay: 1000
     Duration2: 2000
     Cooldown: 5000

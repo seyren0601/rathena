@@ -3,17 +3,39 @@
 
 #include "slugshot.hpp"
 
+#include "map/clif.hpp"
 #include "map/path.hpp"
 #include "map/status.hpp"
+#include "map/unit.hpp"
 
 SkillSlugShot::SkillSlugShot() : WeaponSkillImpl(RL_SLUGSHOT) {
 }
+
+#ifndef RENEWAL
+// [Rebellion] Distance the shooter slides back after firing (same as Back Slide)
+static constexpr int32 SLUGSHOT_BACKSTEP = 5;
+
+void SkillSlugShot::castendDamageId(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32& flag) const {
+	// Face the target, so the slide below goes straight away from it
+	int8 dir = map_calc_dir(src, target->x, target->y);
+
+	skill_attack(BF_WEAPON, src, src, target, getSkillId(), skill_lv, tick, flag);
+
+	// [Rebellion] The recoil pushes the shooter backwards, like Back Slide.
+	// skill_blown moves the unit opposite to the given direction.
+	if (!status_isdead(*src)) {
+		skill_blown(src, src, SLUGSHOT_BACKSTEP, dir, BLOWN_IGNORE_NO_KNOCKBACK);
+		clif_slide(*src, src->x, src->y);
+	}
+}
+#endif
 
 void SkillSlugShot::applyAdditionalEffects(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32 attack_type, enum damage_lv dmg_lv) const {
 	sc_start(src, target, SC_STUN, 100, skill_lv, skill_get_time2(getSkillId(), skill_lv));
 }
 
 void SkillSlugShot::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& skillratio, int32 mflag) const {
+#ifdef RENEWAL
 	const status_data* tstatus = status_get_status_data(*target);
 
 	if (target->type == BL_MOB) {
@@ -22,6 +44,10 @@ void SkillSlugShot::calculateSkillRatio(const Damage* wd, const block_list* src,
 		skillratio += -100 + 2000 * skill_lv;
 	}
 	skillratio *= 2 + tstatus->size;
+#else
+	// [Rebellion] Pre-renewal scale: 280% .. 600%. It is a control skill (stun + backstep), not a nuke.
+	skillratio += -100 + 200 + 80 * skill_lv;
+#endif
 }
 
 void SkillSlugShot::modifyHitRate(int16& hit_rate, const block_list* src, const block_list* target, uint16 skill_lv) const {

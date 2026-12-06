@@ -45,6 +45,7 @@ void SkillHowlingMine::castendDamageId(block_list* src, block_list* target, uint
 void SkillHowlingMine::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& skillratio, int32 mflag) const {
 	const map_session_data* sd = BL_CAST(BL_PC, src);
 
+#ifdef RENEWAL
 	if (sd && sd->flicker) {
 		// Flicker explosion damage: 500 + 300 * SkillLv
 		skillratio += -100 + 500 + 300 * skill_lv;
@@ -52,6 +53,16 @@ void SkillHowlingMine::calculateSkillRatio(const Damage* wd, const block_list* s
 		// Direct trigger damage: 200 + 200 * SkillLv
 		skillratio += -100 + 200 + 200 * skill_lv;
 	}
+#else
+	// [Rebellion] Pre-renewal scale
+	if (sd && sd->flicker) {
+		// Flicker explosion damage: 260% .. 500%
+		skillratio += -100 + 200 + 60 * skill_lv;
+	} else {
+		// Direct trigger damage: 140% .. 300%
+		skillratio += -100 + 100 + 40 * skill_lv;
+	}
+#endif
 }
 
 void SkillHowlingMine::modifyElement(const Damage& dmg, const block_list& src, const block_list& target, uint16 skill_lv, int32& element, int32 flag) const {

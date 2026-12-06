@@ -20310,6 +20310,7 @@ Body:
     Attack: 10
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20323,6 +20324,7 @@ Body:
     Attack: 15
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20338,6 +20340,7 @@ Body:
     Attack: 30
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20353,6 +20356,7 @@ Body:
     Attack: 50
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20368,6 +20372,7 @@ Body:
     Attack: 50
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20383,6 +20388,7 @@ Body:
     Attack: 50
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20399,6 +20405,7 @@ Body:
     Attack: 50
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1
@@ -20415,6 +20422,7 @@ Body:
     Attack: 50
     Jobs:
       Gunslinger: true
+      Rebellion: true
     Locations:
       Ammo: true
     EquipLevelMin: 1

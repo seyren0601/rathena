@@ -2367,16 +2367,16 @@ Body:
     Icon: EFST_GS_MADNESSCANCEL
     DurationLookup: GS_MADNESSCANCEL
     States:
-      NoMove: true
+      NoMoveCond: true # [Rebellion] slows by 25% instead of rooting; roots only together with Heat Barrel
     CalcFlags:
       Batk: true
       Aspd: true
+      Speed: true
     Flags:
       NoDispell: true
       NoBanishingBuster: true
     Fail:
       P_Alter: true
-      Heat_Barrel: true
     EndOnStart:
       Adjustment: true
   - Status: Adjustment
@@ -2404,6 +2404,8 @@ Body:
   - Status: Gatlingfever
     Icon: EFST_GS_GATLINGFEVER
     DurationLookup: GS_GATLINGFEVER
+    States:
+      NoMoveCond: true # [Rebellion] roots only together with Heat Barrel
     CalcFlags:
       Flee: true
       Speed: true
@@ -5653,9 +5655,12 @@ Body:
   - Status: Heat_Barrel
     Icon: EFST_HEAT_BARREL
     DurationLookup: RL_HEAT_BARREL
+    States:
+      NoMoveCond: true # [Rebellion] slows by 75%; roots together with Gatling Fever or Madness Canceller
     CalcFlags:
       Hit: true
       Aspd: true
+      Speed: true
     Flags:
       NoSave: true
       NoDispell: true
@@ -5663,7 +5668,6 @@ Body:
       NoClearance: true
     Fail:
       P_Alter: true
-      MadnessCancel: true
   - Status: P_Alter
     Icon: EFST_P_ALTER
     DurationLookup: RL_P_ALTER

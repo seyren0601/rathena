@@ -3,7 +3,10 @@
 
 #include "quickdrawshot.hpp"
 
+#include <config/core.hpp>
+
 #include "map/map.hpp"
+#include "map/skill.hpp"
 #include "map/pc.hpp"
 #include "map/status.hpp"
 
@@ -11,13 +14,29 @@ SkillQuickDrawShot::SkillQuickDrawShot() : SkillImpl(RL_QD_SHOT) {
 }
 
 void SkillQuickDrawShot::modifyDamageData(Damage& dmg, const block_list& src, const block_list& target, uint16 skill_lv) const {
+#ifdef RENEWAL
 	const map_session_data* sd = BL_CAST(BL_PC, &src);
 
 	dmg.div_ = 1;
-	
+
 	if (sd != nullptr) {
 		dmg.div_ += sd->status.job_level / 20;
 	}
+#else
+	// [Rebellion] Fixed hit count (job level goes to 100 in pre-renewal):
+	// manual follow-up (Lv1-4) 3 hits, automatic (max level) 2 hits
+	dmg.div_ = (skill_lv >= QD_SHOT_AUTO_LEVEL) ? 2 : 3;
+#endif
+}
+
+void SkillQuickDrawShot::calculateSkillRatio(const Damage* wd, const block_list* src, const block_list* target, uint16 skill_lv, int32& base_skillratio, int32 mflag) const {
+#ifndef RENEWAL
+	// [Rebellion] Per hit: Lv1-4 75% .. 150% (manual), max level 75% (automatic)
+	if (skill_lv >= QD_SHOT_AUTO_LEVEL)
+		base_skillratio += -100 + 75;
+	else
+		base_skillratio += -100 + 50 + 25 * skill_lv;
+#endif
 }
 
 void SkillQuickDrawShot::castendNoDamageId(block_list* src, block_list* target, uint16 skill_lv, t_tick tick, int32& flag) const {

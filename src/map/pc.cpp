@@ -1804,11 +1804,11 @@ static bool pc_job_can_use_item( const map_session_data* sd, const item_data* it
  *------------------------------------------*/
 static bool pc_isItemClass ( const map_session_data* sd, const item_data* item ) {
 	while (1) {
-		if (item->class_upper&ITEMJ_NORMAL && !(sd->class_&(JOBL_UPPER|JOBL_BABY|JOBL_THIRD|JOBL_FOURTH)))	//normal classes (no upper, no baby, no third, no fourth)
+		if (item->class_upper&ITEMJ_NORMAL && !(sd->class_&(JOBL_UPPER|JOBL_BABY|JOBL_THIRD|JOBL_FOURTH)) && !pc_is_custom_trans(sd->class_))	//normal classes (no upper, no baby, no third, no fourth) [Rebellion]
 			break;
 #ifndef RENEWAL
 		//allow third classes to use trans. class items
-		if (item->class_upper&ITEMJ_UPPER && sd->class_&(JOBL_UPPER|JOBL_THIRD))	//trans. classes
+		if (item->class_upper&ITEMJ_UPPER && (sd->class_&(JOBL_UPPER|JOBL_THIRD) || pc_is_custom_trans(sd->class_)))	//trans. classes [Rebellion]
 			break;
 		//third-baby classes can use same item too
 		if (item->class_upper&ITEMJ_BABY && sd->class_&JOBL_BABY)	//baby classes
@@ -9360,7 +9360,7 @@ int32 pc_resetstate(map_session_data* sd)
 	sd->status.status_point = statpoint_db.get_table_point( sd->status.base_level );
 	sd->status.trait_point = statpoint_db.get_trait_table_point(sd->status.base_level);
 
-	if( (sd->class_&JOBL_UPPER) || pc_is_primary_fourth(sd->class_) ){
+	if( (sd->class_&JOBL_UPPER) || pc_is_primary_fourth(sd->class_) || pc_is_custom_trans(sd->class_) ){ // [Rebellion]
 		sd->status.status_point += battle_config.transcendent_status_points;
 	}
 
@@ -10218,7 +10218,7 @@ int64 pc_readparam( const map_session_data* sd, int64 type )
 		case SP_JOBLEVEL:        val = sd->status.job_level; break;
 		case SP_CLASS:           val = sd->status.class_; break;
 		case SP_BASESECOND:      val = pc_mapid2jobid(sd->class_&MAPID_SECONDMASK, sd->status.sex); break; //Base job, extracting upper type.
-		case SP_UPPER:           val = sd->class_&JOBL_UPPER?1:(sd->class_&JOBL_BABY?2:0); break;
+		case SP_UPPER:           val = (sd->class_&JOBL_UPPER || pc_is_custom_trans(sd->class_))?1:(sd->class_&JOBL_BABY?2:0); break; // [Rebellion]
 		case SP_BASEFIRST:       val = pc_mapid2jobid(sd->class_&MAPID_FIRSTMASK, sd->status.sex); break; //Extract base class tree. [Skotlex]
 		case SP_SEX:             val = sd->status.sex; break;
 		case SP_WEIGHT:          val = sd->weight; break;
@@ -10934,10 +10934,11 @@ bool pc_jobchange(map_session_data *sd,int32 job, char upper)
 	}
 
 	// Give or reduce transcendent status points
-	if( ((b_class&JOBL_UPPER) || pc_is_primary_fourth(b_class)) && !((previous_class&JOBL_UPPER) || pc_is_primary_fourth(previous_class)) ){ // Change from a non t class to a t class -> give points
+	// [Rebellion] pc_is_custom_trans: rebirth-path expanded jobs count as transcendent here
+	if( ((b_class&JOBL_UPPER) || pc_is_primary_fourth(b_class) || pc_is_custom_trans(b_class)) && !((previous_class&JOBL_UPPER) || pc_is_primary_fourth(previous_class) || pc_is_custom_trans(previous_class)) ){ // Change from a non t class to a t class -> give points
 		sd->status.status_point += battle_config.transcendent_status_points;
 		clif_updatestatus(*sd,SP_STATUSPOINT);
-	}else if( !((b_class&JOBL_UPPER) || pc_is_primary_fourth(b_class)) && ((previous_class&JOBL_UPPER) || pc_is_primary_fourth(previous_class)) ){ // Change from a t class to a non t class -> remove points
+	}else if( !((b_class&JOBL_UPPER) || pc_is_primary_fourth(b_class) || pc_is_custom_trans(b_class)) && ((previous_class&JOBL_UPPER) || pc_is_primary_fourth(previous_class) || pc_is_custom_trans(previous_class)) ){ // Change from a t class to a non t class -> remove points
 		if( sd->status.status_point < battle_config.transcendent_status_points ){
 			// The player already used his bonus points, so we have to reset his status points
 			pc_resetstate(sd);
@@ -14381,7 +14382,7 @@ void JobDatabase::loadingFinished() {
 			}
 
 			// Transcendent
-			if( class_ & JOBL_UPPER ){
+			if( (class_ & JOBL_UPPER) || pc_is_custom_trans(class_) ){ // [Rebellion]
 				max = battle_config.max_trans_parameter;
 				break;
 			}

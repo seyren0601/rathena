@@ -312,6 +312,7 @@ Body:
       Whip: 575
   - Jobs:
       Gunslinger: true
+      Rebellion: true
     BaseASPD:
       Fist: 500
       Revolver: 700

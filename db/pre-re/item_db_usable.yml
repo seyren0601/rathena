@@ -1552,6 +1552,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Hunter: true
       Knight: true
       Mage: true
@@ -1584,6 +1585,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Knight: true
       Mage: true
       Merchant: true
@@ -20689,6 +20691,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Hunter: true
       Knight: true
       Mage: true
@@ -20719,6 +20722,7 @@ Body:
       Blacksmith: true
       Crusader: true
       Gunslinger: true
+      Rebellion: true
       Knight: true
       Mage: true
       Merchant: true

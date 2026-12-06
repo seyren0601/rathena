@@ -3524,7 +3524,7 @@ static uint32 status_calc_maxhp_pc( map_session_data& sd, uint32 vit ){
 		dmax *= ( 1.0 + vit * 0.01 );
 	}
 
-	if( (sd.class_&JOBL_UPPER) || pc_is_primary_fourth(sd.class_) ){
+	if( (sd.class_&JOBL_UPPER) || pc_is_primary_fourth(sd.class_) || pc_is_custom_trans(sd.class_) ){ // [Rebellion]
 		dmax *= 1.25;
 	}else if( pc_is_taekwon_ranker( &sd ) ){
 		dmax *= 3;
@@ -3575,7 +3575,7 @@ static uint32 status_calc_maxsp_pc( map_session_data& sd, uint32 int_ ){
 		dmax *= ( 1.0 + int_ * 0.01 );
 	}
 
-	if( (sd.class_&JOBL_UPPER) || pc_is_primary_fourth(sd.class_) ){
+	if( (sd.class_&JOBL_UPPER) || pc_is_primary_fourth(sd.class_) || pc_is_custom_trans(sd.class_) ){ // [Rebellion]
 		dmax *= 1.25;
 	}else if( pc_is_taekwon_ranker( &sd ) ){
 		dmax *= 3;
@@ -5653,6 +5653,20 @@ void status_calc_state( block_list& bl, status_change& sc, std::shared_ptr<s_sta
 
 				case SC_LONGING:
 					// Does not do anything. SC_LONGING is just defined with SCS_NOMOVECOND to trigger a recalculation with the conditions under SC_DANCING above
+					break;
+
+				// [Rebellion] Heat Barrel together with Gatling Fever or Madness Canceller roots the user
+				case SC_HEAT_BARREL:
+					if( sc.getSCE( SC_GATLINGFEVER ) != nullptr || sc.getSCE( SC_MADNESSCANCEL ) != nullptr ){
+						restriction = true;
+					}
+					break;
+
+				case SC_GATLINGFEVER:
+				case SC_MADNESSCANCEL:
+					if( sc.getSCE( SC_HEAT_BARREL ) != nullptr ){
+						restriction = true;
+					}
 					break;
 
 				case SC_CRYSTALIZE:
@@ -8098,7 +8112,15 @@ static uint16 status_calc_speed(block_list *bl, status_change *sc, int32 speed)
 			if( sc->getSCE(SC_SLOWDOWN) ) // Slow Potion
 				val = max( val, sc->getSCE(SC_SLOWDOWN)->val1 );
 			if( sc->getSCE(SC_GATLINGFEVER) )
-				val = max( val, 100 );
+				val = max( val, 100 ); // -50% movement speed
+#ifndef RENEWAL
+			// [Rebellion] Madness Canceller -25% (max with Gatling Fever stays -50%), Heat Barrel -75%.
+			// Heat Barrel with either of them roots the user (see status_calc_state).
+			if( sc->getSCE(SC_MADNESSCANCEL) )
+				val = max( val, 33 );
+			if( sc->getSCE(SC_HEAT_BARREL) )
+				val = max( val, 300 );
+#endif
 			if( sc->getSCE(SC_SUITON) )
 				val = max( val, sc->getSCE(SC_SUITON)->val3 );
 			if( sc->getSCE(SC_SWOO) )
@@ -12584,7 +12606,11 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 
 				//kRO Update 2016-05-25
 				val2 = n * 5; // -fixed casttime
+#ifdef RENEWAL
 				val3 = (6 + val1 * 2) * n; // ATK
+#else
+				val3 = (2 + val1) * n; // [Rebellion] ATK +% per coin, scaled for pre-renewal (Lv5, 10 coins: +70%)
+#endif
 				val4 = 25 + val1 * 5; // -hit
 			}
 			break;
@@ -13242,6 +13268,11 @@ static bool status_change_start_post_delay(block_list* src, block_list* bl, sc_t
 	// Non-zero
 	if( sc_isnew && scdb->state.any() ){
 		status_calc_state( *bl, *sc, scdb, true );
+
+		// [Rebellion] A root that starts from a combination (Heat Barrel + Gatling Fever/Madness Canceller) stops the current walk
+		if( sc->cant.move && ( type == SC_HEAT_BARREL || type == SC_GATLINGFEVER || type == SC_MADNESSCANCEL ) ){
+			unit_stop_walking( bl, USW_FIXPOS );
+		}
 	}
 
 	if (sd != nullptr && sd->pd != nullptr)
@@ -14258,7 +14289,8 @@ TIMER_FUNC(status_change_timer){
 
 	case SC_BLEEDING:
 		if (sce->val4 >= 0) {
-			int64 damage = rnd() % 600 + 200;
+			// [Rebellion] val3 > 0: fixed damage per tick set by the source (Mass Spiral)
+			int64 damage = sce->val3 > 0 ? sce->val3 : rnd() % 600 + 200;
 			if (!sd && damage >= status->hp)
 				damage = status->hp - 1; // No deadly damage for monsters
 			freeLock.lock();

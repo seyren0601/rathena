@@ -361,6 +361,7 @@ Body:
       Clown: true
       Gypsy: true
       Paladin2: true
+      Rebellion: true
     MaxBaseLevel: 99
     BaseExp:
       - Level: 1
@@ -1271,6 +1272,211 @@ Body:
       - Level: 69
         Exp: 5395117
       - Level: 70
+        Exp: 999999999
+  # [Rebellion] Job level 100 (99 skill points): Gunslinger exp x4 (transcendent) to 69, then +5% per level.
+  - Jobs:
+      Rebellion: true
+    MaxJobLevel: 100
+    JobExp:
+      - Level: 1
+        Exp: 288
+      - Level: 2
+        Exp: 368
+      - Level: 3
+        Exp: 568
+      - Level: 4
+        Exp: 696
+      - Level: 5
+        Exp: 1204
+      - Level: 6
+        Exp: 1772
+      - Level: 7
+        Exp: 2192
+      - Level: 8
+        Exp: 3196
+      - Level: 9
+        Exp: 5080
+      - Level: 10
+        Exp: 7352
+      - Level: 11
+        Exp: 8580
+      - Level: 12
+        Exp: 9892
+      - Level: 13
+        Exp: 13356
+      - Level: 14
+        Exp: 18984
+      - Level: 15
+        Exp: 25540
+      - Level: 16
+        Exp: 28688
+      - Level: 17
+        Exp: 32008
+      - Level: 18
+        Exp: 41284
+      - Level: 19
+        Exp: 54868
+      - Level: 20
+        Exp: 70216
+      - Level: 21
+        Exp: 77152
+      - Level: 22
+        Exp: 84412
+      - Level: 23
+        Exp: 105416
+      - Level: 24
+        Exp: 133940
+      - Level: 25
+        Exp: 165376
+      - Level: 26
+        Exp: 179088
+      - Level: 27
+        Exp: 193336
+      - Level: 28
+        Exp: 235640
+      - Level: 29
+        Exp: 289840
+      - Level: 30
+        Exp: 348400
+      - Level: 31
+        Exp: 373352
+      - Level: 32
+        Exp: 399168
+      - Level: 33
+        Exp: 477232
+      - Level: 34
+        Exp: 572732
+      - Level: 35
+        Exp: 924272
+      - Level: 36
+        Exp: 1029508
+      - Level: 37
+        Exp: 1097452
+      - Level: 38
+        Exp: 1256984
+      - Level: 39
+        Exp: 1484420
+      - Level: 40
+        Exp: 1724152
+      - Level: 41
+        Exp: 1905236
+      - Level: 42
+        Exp: 2354192
+      - Level: 43
+        Exp: 2661024
+      - Level: 44
+        Exp: 3206924
+      - Level: 45
+        Exp: 3666756
+      - Level: 46
+        Exp: 4520092
+      - Level: 47
+        Exp: 4754492
+      - Level: 48
+        Exp: 5509632
+      - Level: 49
+        Exp: 6205156
+      - Level: 50
+        Exp: 6986328
+      - Level: 51
+        Exp: 7380944
+      - Level: 52
+        Exp: 7818964
+      - Level: 53
+        Exp: 8498220
+      - Level: 54
+        Exp: 9382792
+      - Level: 55
+        Exp: 10195052
+      - Level: 56
+        Exp: 11038220
+      - Level: 57
+        Exp: 12085952
+      - Level: 58
+        Exp: 13016444
+      - Level: 59
+        Exp: 13958188
+      - Level: 60
+        Exp: 14781896
+      - Level: 61
+        Exp: 16049004
+      - Level: 62
+        Exp: 16724448
+      - Level: 63
+        Exp: 17208844
+      - Level: 64
+        Exp: 17986336
+      - Level: 65
+        Exp: 18315804
+      - Level: 66
+        Exp: 19478092
+      - Level: 67
+        Exp: 20088456
+      - Level: 68
+        Exp: 20494616
+      - Level: 69
+        Exp: 21580468
+      - Level: 70
+        Exp: 22659491
+      - Level: 71
+        Exp: 23792466
+      - Level: 72
+        Exp: 24982089
+      - Level: 73
+        Exp: 26231193
+      - Level: 74
+        Exp: 27542753
+      - Level: 75
+        Exp: 28919891
+      - Level: 76
+        Exp: 30365886
+      - Level: 77
+        Exp: 31884180
+      - Level: 78
+        Exp: 33478389
+      - Level: 79
+        Exp: 35152308
+      - Level: 80
+        Exp: 36909923
+      - Level: 81
+        Exp: 38755419
+      - Level: 82
+        Exp: 40693190
+      - Level: 83
+        Exp: 42727850
+      - Level: 84
+        Exp: 44864242
+      - Level: 85
+        Exp: 47107454
+      - Level: 86
+        Exp: 49462827
+      - Level: 87
+        Exp: 51935968
+      - Level: 88
+        Exp: 54532766
+      - Level: 89
+        Exp: 57259404
+      - Level: 90
+        Exp: 60122374
+      - Level: 91
+        Exp: 63128493
+      - Level: 92
+        Exp: 66284918
+      - Level: 93
+        Exp: 69599164
+      - Level: 94
+        Exp: 73079122
+      - Level: 95
+        Exp: 76733078
+      - Level: 96
+        Exp: 80569732
+      - Level: 97
+        Exp: 84598219
+      - Level: 98
+        Exp: 88828130
+      - Level: 99
+        Exp: 93269536
+      - Level: 100
         Exp: 999999999
   - Jobs:
       Star_Gladiator: true

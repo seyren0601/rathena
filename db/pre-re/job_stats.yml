@@ -1361,6 +1361,76 @@ Body:
         Luk: 1
       - Level: 64
         Str: 1
+  # [Rebellion] Pre-renewal Rebellion (Gunslinger transcendent path): Gunslinger stats plus job bonus to job level 100.
+  - Jobs:
+      Rebellion: true
+    MaxWeight: 28000
+    HpFactor: 89
+    HpIncrease: 0
+    SpIncrease: 469
+    BonusStats:
+      - Level: 1
+        Dex: 1
+      - Level: 2
+        Luk: 1
+      - Level: 4
+        Luk: 1
+      - Level: 6
+        Dex: 1
+      - Level: 11
+        Dex: 1
+      - Level: 12
+        Luk: 1
+      - Level: 17
+        Dex: 1
+      - Level: 21
+        Luk: 1
+      - Level: 25
+        Dex: 1
+      - Level: 31
+        Luk: 1
+      - Level: 32
+        Str: 1
+      - Level: 35
+        Dex: 1
+      - Level: 41
+        Str: 1
+      - Level: 45
+        Dex: 1
+      - Level: 50
+        Str: 1
+      - Level: 51
+        Luk: 1
+      - Level: 52
+        Int: 1
+      - Level: 55
+        Dex: 1
+      - Level: 59
+        Agi: 1
+      - Level: 60
+        Vit: 1
+      - Level: 61
+        Int: 1
+      - Level: 62
+        Dex: 1
+      - Level: 63
+        Luk: 1
+      - Level: 64
+        Str: 1
+      - Level: 70
+        Dex: 1
+      - Level: 75
+        Luk: 1
+      - Level: 80
+        Agi: 1
+      - Level: 85
+        Dex: 1
+      - Level: 90
+        Str: 1
+      - Level: 95
+        Luk: 1
+      - Level: 100
+        Dex: 1
   - Jobs:
       Ninja: true
     MaxWeight: 26000

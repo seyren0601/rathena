@@ -4357,6 +4357,7 @@ Body:
         Hp: 4056
   - Jobs:
       Gunslinger: true
+      Rebellion: true
     BaseHp:
       - Level: 1
         Hp: 40
@@ -9433,6 +9434,7 @@ Body:
         Sp: 604
   - Jobs:
       Gunslinger: true
+      Rebellion: true
     BaseSp:
       - Level: 1
         Sp: 12

@@ -164,6 +164,11 @@ function	Job_Options	{
 		Require_Level(.Req_Rebirth[0], .Req_Rebirth[1]);
 		Job_Options(.@job_opt, Job_Novice_High);
 	}
+	// [Rebellion] Pre-renewal Gunslinger rebirth path (Gunslinger has no transcendent class of its own)
+	if( .GunslingerRebirth && Class == Job_Gunslinger ) {
+		Require_Level(.Req_Exp_NJ_GS[0], .Req_Exp_NJ_GS[1]);
+		Job_Options(.@job_opt, Job_Novice_High);
+	}
 	if( .@third_possible ) {
 		// Third Job change (displayed below rebirth)
 		Require_Level(.Req_Third[0], .Req_Third[1]);
@@ -235,7 +240,9 @@ function	Job_Options	{
 				break;
 			case Job_Novice_High:
 				// Job change after rebirth
-				if( .LastJob && lastJob )
+				if( .GunslingerRebirth && (lastJob == Job_Gunslinger || ADVJOB == Job_Rebellion) )
+					Job_Options(.@job_opt, Job_Rebellion); // [Rebellion] reborn Gunslinger
+				else if( .LastJob && lastJob )
 					Job_Options(.@job_opt,
 						roclass((eaclass(lastJob)&EAJ_BASEMASK)|EAJL_UPPER));
 				else
@@ -352,6 +359,8 @@ function	Job_Change	{
 	if (.@to_cls == Job_Novice_High && .LastJob)
 		lastJob = Class; // Saves the lastJob for rebirth
 	jobchange .@to_cls;
+	if (.@to_cls == Job_Rebellion)
+		ADVJOB = 0; // [Rebellion] clear the Valkyrie rebirth memo, like the transcendent job NPCs do
 	if (.@to_cls == Job_Novice_High)
 		resetlvl(1);
 	else if (.@to_cls == Job_Baby) {
@@ -547,6 +556,18 @@ OnInit:
 	setarray .Req_SHandler[0],200,60;	// Minimum base level, job level to turn into Spirit Handler
 	.SNovice = 45;						// Minimum base level to turn into Super Novice
 	
+	// [Rebellion] Pre-renewal: no 3rd/4th classes and no renewal expanded classes (they have no job data there).
+	// Gunslingers reach Rebellion through rebirth instead: Gunslinger 99/70 -> rebirth -> High Novice -> Rebellion.
+	.GunslingerRebirth = false;
+	if( !checkre(0) ) {
+		.FourthClass = false;
+		.FourthExpanded = false;
+		.ThirdClass = false;
+		.BabyThird = false;
+		.SecondExpanded = false;
+		.GunslingerRebirth = true;
+	}
+
 	// Setting adjustments by PACKETVER
 	if( PACKETVER < 20161207 ) {
 		if( .BabyExpanded )
